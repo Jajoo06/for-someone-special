@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Someone Special ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      height:100vh;
+      font-family:'Quicksand',sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff6fb);
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:40px 30px;
+      width:320px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(255,105,150,.25);
+      position:relative;
+      animation:fadeIn .8s ease;
+    }
+
+    h1{
+      font-family:'Pacifico',cursive;
+      color:#ff5c8a;
+      margin-bottom:10px;
+      font-size:28px;
+    }
+
+    p{
+      color:#777;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border-radius:15px;
+      border:2px solid #ffd1e0;
+      text-align:center;
+      font-size:16px;
+      outline:none;
+      transition:.25s;
+    }
+
+    input:focus{
+      border-color:#ff5c8a;
+      box-shadow:0 0 0 4px rgba(255,92,138,.15);
+    }
+
+    button{
+      margin-top:15px;
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:15px;
+      background:#ff5c8a;
+      color:white;
+      font-size:15px;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#ff3f77;
+    }
+
+    .error{
+      color:#ff4d6d;
+      font-size:13px;
+      margin-top:10px;
+      opacity:0;
+      transition:.3s;
+    }
+
+    .show{opacity:1}
+
+    .shake{animation:shake .35s}
+
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-6px)}
+      75%{transform:translateX(6px)}
+    }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* floating hearts */
+    .heart{
+      position:absolute;
+      width:12px;
+      height:12px;
+      background:#ff5c8a;
+      transform:rotate(45deg);
+      animation:float 8s linear infinite;
+      opacity:.6;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      width:12px;height:12px;background:#ff5c8a;border-radius:50%;position:absolute;
+    }
+    .heart:before{top:-6px;left:0}
+    .heart:after{left:-6px;top:0}
+
+    @keyframes float{
+      from{transform:translateY(100vh) rotate(45deg)}
+      to{transform:translateY(-10vh) rotate(45deg)}
+    }
+
+    /* MOBILE */
+@media (max-width:600px){
+
+.card{
+    width:90%;
+    padding:35px 22px;
+}
+
+h1{
+    font-size:24px;
+}
+
+.desc{
+    font-size:13px;
+}
+
+input{
+    font-size:14px;
+    padding:12px;
+}
+
+button{
+    padding:12px;
+    font-size:14px;
+}
+
+}
+
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hi Sayang 💌</h1>
+  <p>Masukin tanggal jadian kita yaa</p>
+  <input id="password" type="password" placeholder="contoh: 140223" />
+  <button onclick="checkPassword()">Masuk ❤️</button>
+  <div class="error" id="error">Ihh salah 😤 coba inget lagi</div>
+</div>
+
+<script>
+  const correctPassword = "200623"; 
+
+  function checkPassword(){
+    const input = document.getElementById('password').value;
+    const error = document.getElementById('error');
+    const card = document.getElementById('card');
+
+    if(input === correctPassword){
+      document.body.style.background = "#ffb6c1";
+      // set flag so index.html will start music and show controls
+      try{ localStorage.setItem('playMusic', 'true'); localStorage.setItem('musicVolume','0.6'); }catch(e){}
+      setTimeout(()=>{ window.location.href = "love.html"; },700);
+    }else{
+      error.classList.add('show');
+      card.classList.add('shake');
+      setTimeout(()=>card.classList.remove('shake'),350);
+    }
+  }
+
+  // generate hearts
+  for(let i=0;i<20;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=5+Math.random()*5+'s';
+    h.style.opacity=Math.random();
+    document.body.appendChild(h);
+  }
+</script>
+
+</body>
+</html>

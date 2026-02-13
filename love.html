@@ -1,0 +1,236 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>Our Love Story</title>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<style type="text/css">
+		@font-face {
+			font-family: digit;
+			src: url('digital.ttf') format("truetype");
+		}
+	</style>
+	<link rel="stylesheet" href="css/default.css">
+	<script type="text/javascript" src="js/jquery.js"></script>
+	<script type="text/javascript" src="js/garden.js"></script>
+	<script type="text/javascript" src="js/functions.js"></script>
+	<style>
+/* floating hearts */
+.floatingHeart{
+	position: fixed;
+	width: 14px;
+	height: 14px;
+	background: #ff4d6d;
+	transform: rotate(45deg);
+	opacity: .55;
+	animation: floatUp linear infinite;
+	z-index: 0;
+	pointer-events: none;
+}
+.floatingHeart:before,
+.floatingHeart:after{
+	content: "";
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	background: #ff4d6d;
+	border-radius: 50%;
+}
+.floatingHeart:before{ top:-7px; left:0; }
+.floatingHeart:after{ left:-7px; top:0; }
+
+@keyframes floatUp{
+	from{ transform: translateY(100vh) rotate(45deg); }
+	to{ transform: translateY(-15vh) rotate(45deg); }
+}
+
+/* biar ga nutup tulisan */
+#content, #code, #loveHeart, #words{
+	position: relative;
+	z-index: 2;
+}
+
+/* music controls (bottom-right), icon-only button, no background */
+#musicControls{
+	position: fixed;
+	right: 12px;
+	bottom: 12px;
+	z-index: 9999;
+	display: flex;
+	gap:8px;
+	align-items: center;
+	background: transparent;
+	padding: 0;
+	box-shadow: none;
+}
+#musicControls button{
+	background: transparent;
+	border: none;
+	padding: 6px;
+	cursor: pointer;
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #ff5c8a;
+}
+#musicControls button svg{width:24px;height:24px;fill:#ff5c8a}
+#musicControls input[type=range]{width:96px; accent-color:#ff5c8a}
+
+
+</style>
+
+</head>
+
+<body>
+<div id="mainDiv">
+	<div id="content">
+		<div id="letterBox">
+			<div id="code">
+			<span class="comments">Hallo sayanggg,</span><br/>
+			<span class="comments">Karena waktu Valentine's Day kita tidak bertemu jadi aku mau membuat sesuatu spesial buat kamu.</span><br/>
+			<span class="comments"></span><br/>
+			<span class="comments">Waktu pertama kali kita mengobrol lama yaitu di mcd, aku liat kamu itu orangnya seru banget. </span><br/>
+			<span class="comments">Dari situ kita jadi lebih dekat lagi dan sering main game bareng apalagi main pubg di discord.</span><br/>
+			<span class="comments"></span><br/>
+			<span class="comments">Lalu, di tanggal 20 Juli 2023.</span><br/>
+			<span class="comments">halaman baru muncul dan siap untuk diisi dengan cerita tentang petualangan kita bersama.</span><br/>
+			<span class="comments"></span><br/>
+			<span class="comments">Aku sangat menikmati waktu kita berduan bermain, makan, nongkrong,dll.</span><br/>
+			<span class="comments">Kamu adalah orang yang sangat spesial buat aku.</span><br/>
+			<span class="comments"></span><br/>
+			<span class="comments">Aku harap kita bisa terus bersama dan saling mendukung</span><br/>
+			<span class="comments">Tapi terkadang ada beberapa pertengkaran di antara kita.</span><br/>
+			<span class="comments">Dan itu membuat kita makin mencintai satu sama lain.</span><br/>
+			<span class="comments"># I'm sendin' all my love to you.</span><br/>
+			<span class="comments"># I love you forever.</span><br/>
+			</div>
+		</div>
+		<div id="loveHeart">
+			<canvas id="garden"></canvas>
+			<div id="words">
+				<div id="messages">
+					Makayla, I have fallen in love with you for
+					<div id="elapseClock"></div>
+				</div>
+				<div id="loveu">
+					Love u forever and ever.<br/>
+					<div class="signature">- Zahran | Your Bf</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+		<!-- background music element and controls -->
+		<audio id="bgMusic" src="audio/Green Day - Last Night On Earth - [HQ].mp3" loop preload="auto"></audio>
+		<div id="musicControls" style="display:none;">
+			<button id="musicToggle" aria-label="Play/Pause"></button>
+			<input id="musicVolume" type="range" min="0" max="1" step="0.01">
+		</div>
+
+		<script type="text/javascript">
+	var offsetX = $("#loveHeart").width() / 2;
+	var offsetY = $("#loveHeart").height() / 2 - 55;
+	var together = new Date();
+
+	together.setFullYear(2023, 6, 20);
+	together.setHours(19);
+	together.setMinutes(0);
+	together.setSeconds(0);
+	together.setMilliseconds(0);
+
+	if (!document.createElement('canvas').getContext) {
+		var msg = document.createElement("div");
+		msg.id = "errorMsg";
+		msg.innerHTML = "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+";
+		document.body.appendChild(msg);
+		$("#code").css("display", "none")
+		$("#copyright").css("position", "absolute");
+		$("#copyright").css("bottom", "10px");
+		document.execCommand("stop");
+	} else {
+		setTimeout(function () {
+			startHeartAnimation();
+		}, 5000);
+
+		timeElapse(together);
+		setInterval(function () {
+			timeElapse(together);
+		}, 500);
+
+		adjustCodePosition();
+		$("#code").typewriter();
+	}
+</script>
+<script>
+// music control logic
+(function(){
+	const audio = document.getElementById('bgMusic');
+	const controls = document.getElementById('musicControls');
+	const toggle = document.getElementById('musicToggle');
+	const vol = document.getElementById('musicVolume');
+
+	const playSVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>';
+	const pauseSVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+	function setIcon(isPlaying){ toggle.innerHTML = isPlaying ? pauseSVG : playSVG; }
+	function showControls(){ controls.style.display = 'flex'; }
+
+	// restore saved volume or default
+	try{
+		const savedVol = parseFloat(localStorage.getItem('musicVolume'));
+		vol.value = isNaN(savedVol)? 0.6 : savedVol;
+		audio.volume = vol.value;
+	}catch(e){ vol.value = 0.6; audio.volume = 0.6; }
+
+	vol.addEventListener('input', function(){
+		audio.volume = parseFloat(this.value);
+		try{ localStorage.setItem('musicVolume', this.value); }catch(e){}
+	});
+
+	toggle.addEventListener('click', function(){
+		if(audio.paused){
+			audio.play().then(()=>{ setIcon(true); try{ localStorage.setItem('musicPlaying','true'); }catch(e){} }).catch(()=>{ setIcon(false); });
+		}else{
+			audio.pause(); setIcon(false); try{ localStorage.setItem('musicPlaying','false'); }catch(e){}
+		}
+	});
+
+	// If password page set flag, try to play and show controls
+	try{
+		if(localStorage.getItem('playMusic') === 'true'){
+			showControls();
+			audio.play().then(()=>{ setIcon(true); try{ localStorage.setItem('musicPlaying','true'); }catch(e){} }).catch(()=>{ setIcon(false); });
+			localStorage.removeItem('playMusic');
+		}
+		// if user had music playing before refresh, try to resume play
+		try{
+			if(localStorage.getItem('musicPlaying') === 'true'){
+				showControls();
+				audio.play().then(()=>{ setIcon(true); }).catch(()=>{ setIcon(false); });
+			}
+		}catch(e){}
+	}catch(e){}
+
+	// also show controls if user previously toggled music (volume present)
+	try{ if(localStorage.getItem('musicVolume') !== null) showControls(); }catch(e){}
+})();
+</script>
+<script>
+// generate floating hearts
+function createHearts(){
+	for(let i=0;i<25;i++){
+		const heart = document.createElement("div");
+		heart.className = "floatingHeart";
+		heart.style.left = Math.random()*100 + "vw";
+		heart.style.animationDuration = (5 + Math.random()*6) + "s";
+		heart.style.opacity = Math.random();
+		document.body.appendChild(heart);
+	}
+}
+createHearts();
+</script>
+
+</body>
+</html>
